@@ -3,6 +3,6 @@ dist/
 .env
 __pycache__/
 *.py[cod]
-backend/sentinel.db
+backend/*.db
 .venv/
 work/

@@ -3,8 +3,10 @@ import type { Alert, DashboardData, GovernanceTrace, Policy, TraceEvent } from '
 
 const configuredApiBase = import.meta.env.VITE_GOV_API_URL?.replace(/\/$/, '')
 // The full-stack Docker image serves this console from FastAPI, so it uses the
-// same-origin API. File-based and local Vite previews retain the demo fallback.
-const API_BASE = configuredApiBase || (window.location.protocol !== 'file:' && window.location.port !== '5173' ? '/v1' : undefined)
+// same-origin API. Static hosts such as GitHub Pages intentionally use the
+// realistic built-in scenario until an API URL is configured at build time.
+const isLocalApiHost = ['localhost', '127.0.0.1', '0.0.0.0'].includes(window.location.hostname)
+const API_BASE = configuredApiBase || (isLocalApiHost && window.location.port !== '5173' ? '/v1' : undefined)
 const clone = <T,>(value: T): T => JSON.parse(JSON.stringify(value)) as T
 
 let demoData = clone(initialData)
