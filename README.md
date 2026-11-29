@@ -57,17 +57,19 @@ Restart Vite after changing the environment file.
 
 The backend is the governance system of record. It persists traces and policies in PostgreSQL, executes the demo path with LangGraph, emits OpenTelemetry spans, and exposes integration endpoints for MCP and A2A runtimes. Copy `backend/.env.example` to `backend/.env` to configure an optional `OPENAI_API_KEY`, `OPENAI_MODEL`, and `OTEL_EXPORTER_OTLP_ENDPOINT`.
 
-The GitHub Pages URL is an intentionally static, shareable product preview. Deploy the FastAPI service separately, then set `VITE_GOV_API_URL` in the frontend deployment to make the dashboard use live backend data.
+For deployment, the root `Dockerfile` builds the React dashboard and serves it from the same FastAPI process that exposes `/v1`. This is the complete application, not an HTML-only deployment. `render.yaml` provides a PostgreSQL-backed deployment blueprint; set `OPENAI_API_KEY` and an OTLP collector endpoint as environment secrets when required.
+
+The GitHub Pages URL is an intentionally static, shareable product preview. The deployed FastAPI application is the live system of record; it hosts the dashboard plus the Python, LangGraph, policy, telemetry, and SQL services.
 
 ## PostgreSQL deployment
 
-For local PostgreSQL plus the API container:
+For the full dashboard, FastAPI service, and PostgreSQL container:
 
 ```powershell
 docker compose up --build
 ```
 
-The frontend remains a separately hosted static Vite app. Set its `VITE_GOV_API_URL` to the deployed FastAPI URL. This separation is deliberate: Lovable-style React frontends should call a hosted Python service; they do not execute FastAPI or LangGraph themselves.
+Open `http://localhost:8000`. The same FastAPI container serves the React console and `/v1` API. For a separately hosted dashboard, set `VITE_GOV_API_URL` to its deployed FastAPI URL.
 
 ## Authentication and production notes
 

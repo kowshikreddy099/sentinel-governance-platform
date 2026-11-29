@@ -6,6 +6,8 @@ class Settings:
     """Environment-backed settings without a framework dependency."""
     def __init__(self) -> None:
         self.database_url = os.getenv("DATABASE_URL", "sqlite:///./sentinel.db")
+        if self.database_url.startswith("postgresql://"):
+            self.database_url = self.database_url.replace("postgresql://", "postgresql+psycopg://", 1)
         self.allowed_origins = os.getenv("ALLOWED_ORIGINS", "http://localhost:5173")
         self.require_auth = os.getenv("REQUIRE_AUTH", "false").lower() == "true"
         self.openai_api_key = os.getenv("OPENAI_API_KEY")

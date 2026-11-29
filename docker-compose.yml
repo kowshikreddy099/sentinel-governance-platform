@@ -9,11 +9,13 @@ services:
       - "5432:5432"
     volumes:
       - sentinel_pgdata:/var/lib/postgresql/data
-  api:
-    build: ./backend
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
     environment:
       DATABASE_URL: postgresql+psycopg://sentinel:sentinel@postgres:5432/sentinel
-      ALLOWED_ORIGINS: http://localhost:5173
+      ALLOWED_ORIGINS: http://localhost:8000,http://localhost:5173
     ports:
       - "8000:8000"
     depends_on:

@@ -1,6 +1,10 @@
 from contextlib import asynccontextmanager
+import os
+from pathlib import Path
 from fastapi import Depends, FastAPI, HTTPException, status
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 from sqlalchemy import select
 from sqlalchemy.orm import Session, selectinload
 from .config import get_settings
@@ -144,3 +148,18 @@ def update_policy(policy_id: str, payload: PolicyUpdate, db: Session = Depends(g
     db.commit()
     db.refresh(item)
     return PolicyOut(id=item.id, name=item.name, description=item.description, scope=item.scope, action=item.action, enabled=item.enabled, matched=item.matched)
+
+
+# A production image copies the Vite build here. The same FastAPI process then
+# serves both the console and the live governance API, while local Vite remains
+# available for frontend development.
+static_dir_value = os.getenv("STATIC_DIR")
+static_dir = Path(static_dir_value) if static_dir_value else None
+if static_dir and static_dir.is_dir() and (static_dir / "index.html").is_file():
+    assets_dir = static_dir / "assets"
+    if assets_dir.is_dir():
+        app.mount("/assets", StaticFiles(directory=assets_dir), name="assets")
+
+    @app.get("/{requested_path:path}", include_in_schema=False)
+    def frontend_app(requested_path: str):
+        return FileResponse(static_dir / "index.html")

@@ -1,7 +1,10 @@
 import { initialData, researchTraceEvents } from './demo-data'
 import type { Alert, DashboardData, GovernanceTrace, Policy, TraceEvent } from './types'
 
-const API_BASE = import.meta.env.VITE_GOV_API_URL?.replace(/\/$/, '')
+const configuredApiBase = import.meta.env.VITE_GOV_API_URL?.replace(/\/$/, '')
+// The full-stack Docker image serves this console from FastAPI, so it uses the
+// same-origin API. File-based and local Vite previews retain the demo fallback.
+const API_BASE = configuredApiBase || (window.location.protocol !== 'file:' && window.location.port !== '5173' ? '/v1' : undefined)
 const clone = <T,>(value: T): T => JSON.parse(JSON.stringify(value)) as T
 
 let demoData = clone(initialData)
