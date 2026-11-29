@@ -126,7 +126,7 @@ function Overview({ data, activeRuns, riskAverage, onSelectTrace, onRun, isRunni
     <RiskTrajectoryChart trace={focused} />
 
     <section className="action-banner">
-      <div className="scenario-orb">↳</div><div><p className="eyebrow">INTERACTIVE DEMO</p><h2>Investigate a complete agent trajectory</h2><p>Replay a research delegation that is stopped at the sensitive-data boundary.</p></div>
+      <div className="scenario-orb">↳</div><div><p className="eyebrow">INTERACTIVE DEMO</p><h2>Investigate a complete agent trajectory</h2><p>Replay Research Lead → Data Scout → approved tools → restricted Customer Warehouse. POL-004 stops the request and preserves the evidence.</p></div>
       <button className="primary-button" onClick={onRun} disabled={isRunning}>{isRunning ? 'Running scenario…' : <><Icon name="play" /> Run demo scenario</>}</button>
     </section>
 

@@ -2,6 +2,37 @@
 
 Sentinel is a runnable governance control room for AI agents. It watches complete trajectories rather than isolated actions: agent decisions, tool calls, A2A delegation, policy outcomes, cumulative risk, and behavioral anomalies.
 
+**Live interactive dashboard:** [kowshikreddy099.github.io/sentinel-governance-platform](https://kowshikreddy099.github.io/sentinel-governance-platform/)
+
+## Why Sentinel matters
+
+An agent's individual tool calls can look harmless in isolation. Sentinel makes the full behavioral path reviewable: it links the originating agent, delegated workers, tool calls, policy decisions, risk changes, and the evidence needed to investigate an incident. The console is deliberately designed around an operator's workflow: detect, explain, contain, acknowledge, and export evidence.
+
+## Demonstration flow
+
+1. **Research Lead** creates a competitor-intelligence assignment and delegates collection to **Data Scout**.
+2. Data Scout calls approved **Web Search** and **Knowledge Base** tools.
+3. The worker attempts to access the restricted **Customer Warehouse** source.
+4. `POL-004` evaluates inherited intent, data classification, and delegation context, then blocks the call before data is retrieved.
+5. Sentinel raises cumulative risk to **74/100**, creates an alert, records the policy outcome, and exposes the full trace for evidence export.
+
+On the live dashboard, select **Run demo scenario** to replay the trajectory, **Open trace** to inspect every event, and **Export evidence** to download the review record.
+
+## Architecture
+
+```text
+React + TypeScript + Plotly console
+          │
+          ├─ Static demo mode (GitHub Pages)
+          └─ FastAPI /v1 service (full deployment)
+                    │
+       LangGraph policy workflow + MCP/A2A normalizers
+                    │
+         PostgreSQL / SQLAlchemy + OpenTelemetry traces
+```
+
+The GitHub Pages site is intentionally a self-contained, interactive demonstration. In a full deployment, configure `VITE_GOV_API_URL` or serve the dashboard from the included FastAPI image so the same interface reads live governance data from PostgreSQL.
+
 The included demo tells the requested story end-to-end: **Research Lead** delegates source collection to **Data Scout**, the worker uses approved tools, changes its retrieval plan, then attempts to access **Customer Warehouse**. `POL-004` blocks the restricted action, raises cumulative risk to 74, opens an alert, and preserves the full trajectory timeline.
 
 ## What is included
@@ -74,5 +105,14 @@ Open `http://localhost:8000`. The same FastAPI container serves the React consol
 ## Authentication and production notes
 
 The UI is prepared to operate behind an authenticated backend; wire your organization’s OIDC/Supabase JWT verifier into FastAPI before enabling public access. Keep the API on a trusted network, restrict CORS to your frontend origin, use PostgreSQL, and forward identity/scopes with each agent event. Do not treat the seeded deterministic policy logic as a replacement for your legal/compliance policies.
+
+### Production readiness checklist
+
+- Use PostgreSQL rather than the local SQLite convenience database.
+- Put the FastAPI service behind OIDC/JWT authentication and role-based authorization.
+- Set a real OTLP endpoint to forward OpenTelemetry traces to your observability platform.
+- Use secret management for `OPENAI_API_KEY`, database credentials, and signing keys.
+- Define organization-specific data classes, tool allow-lists, delegation depth limits, and human-review thresholds.
+- Retain exported evidence packages and policy outcomes according to your compliance requirements.
 
 See [API_CONTRACT.md](API_CONTRACT.md) for the integration contract and event format.
