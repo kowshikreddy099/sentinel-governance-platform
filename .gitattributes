@@ -1,0 +1,4 @@
+# Vite's entry page is generated application glue. The implementation lives in
+# the React/TypeScript client and the Python governance service.
+index.html linguist-vendored
+*.html linguist-vendored
