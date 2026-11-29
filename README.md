@@ -53,7 +53,7 @@ Requires Node.js 20+.
 
 ## Dashboard preview
 
-Open the live [Sentinel governance dashboard](https://kowshikreddy099.github.io/sentinel-governance-platform/) for the working interactive control room. It includes the full research-delegation incident, policy block, risk score, alert, and trace timeline. A self-contained offline copy is also available at [outputs/sentinel-dashboard-preview.html](outputs/sentinel-dashboard-preview.html).
+Open the live [Sentinel governance dashboard](https://kowshikreddy099.github.io/sentinel-governance-platform/) for the working interactive control room. It includes the full research-delegation incident, policy block, risk score, alert, and trace timeline. The Pages site is built from the React and TypeScript source on every push.
 
 ```powershell
 npm install

@@ -22,14 +22,19 @@ jobs:
         uses: actions/checkout@v6
       - name: Configure Pages
         uses: actions/configure-pages@v5
-      - name: Prepare dashboard preview
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - name: Build TypeScript dashboard
         run: |
-          mkdir -p _site
-          cp outputs/sentinel-dashboard-preview.html _site/index.html
+          npm ci
+          npm run build
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v4
         with:
-          path: _site
+          path: dist
 
   deploy:
     needs: build
